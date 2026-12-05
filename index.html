@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOLDHEN LOADER</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080710;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 50% 40%, #42108055, transparent 45%),
+      linear-gradient(135deg, #080710, #130b25, #080710);
+    z-index: -1;
+}
+
+.container {
+    width: 90%;
+    max-width: 650px;
+    text-align: center;
+    padding: 35px;
+    border: 1px solid #843cff55;
+    border-radius: 20px;
+    background: #151020d9;
+    box-shadow: 0 0 45px #792bff25;
+}
+
+.logo {
+    font-size: 55px;
+    font-weight: bold;
+    color: #a76bff;
+    letter-spacing: 5px;
+    text-shadow: 0 0 25px #8b35ff;
+}
+
+.subtitle {
+    color: #aaa;
+    margin-top: 12px;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.line {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #963fff, transparent);
+    margin: 30px 0;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    margin: 12px 0;
+    background: #211831;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.value {
+    color: #b985ff;
+    font-weight: bold;
+}
+
+.status {
+    margin: 25px 0;
+    color: #b985ff;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.button {
+    width: 100%;
+    padding: 17px;
+    border: 1px solid #a35aff;
+    border-radius: 9px;
+    background: linear-gradient(90deg, #6320b5, #962fff);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.button:hover {
+    box-shadow: 0 0 25px #a34cff;
+    transform: translateY(-2px);
+}
+
+.console {
+    margin-top: 25px;
+    padding: 15px;
+    background: #08070d;
+    border: 1px solid #382052;
+    border-radius: 9px;
+    text-align: left;
+    font-family: monospace;
+    font-size: 12px;
+    color: #ad8bdb;
+    min-height: 95px;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #655b75;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<div class="container">
+
+    <div class="logo">GOLDHEN</div>
+    <div class="subtitle">PLAYSTATION 4 LOADER</div>
+
+    <div class="line"></div>
+
+    <div class="info">
+        <span>PLATFORM</span>
+        <span class="value">PLAYSTATION 4</span>
+    </div>
+
+    <div class="info">
+        <span>FIRMWARE</span>
+        <span class="value">14.02</span>
+    </div>
+
+    <div class="info">
+        <span>TARGET</span>
+        <span class="value">GOLDHEN</span>
+    </div>
+
+    <div class="info">
+        <span>STATUS</span>
+        <span class="value">READY</span>
+    </div>
+
+    <div class="line"></div>
+
+    <button class="button" onclick="launch()">
+        INITIALISER GOLDHEN
+    </button>
+
+    <div class="status" id="status">
+        SYSTEM READY
+    </div>
+
+    <div class="console" id="console">
+        [SYSTEM] Interface initialized...<br>
+        [SYSTEM] Waiting for user action...<br>
+        [GOLDHEN] Loader interface ready.
+    </div>
+
+    <div class="footer">
+        EXTERNAL TOOL · GOLDHEN · 2026
+    </div>
+
+</div>
+
+<script>
+function launch() {
+    const status = document.getElementById("status");
+    const consoleBox = document.getElementById("console");
+
+    status.textContent = "CHECKING...";
+    consoleBox.innerHTML =
+        "[SYSTEM] Button activated...<br>" +
+        "[SYSTEM] Checking interface...<br>" +
+        "[INFO] No connection to PS4 detected.<br>" +
+        "[INFO] This page is a visual interface only.";
+
+    setTimeout(() => {
+        status.textContent = "WAITING FOR PS4";
+        consoleBox.innerHTML +=
+            "<br>[SYSTEM] Ready for manual setup.";
+    }, 1200);
+}
+</script>
+
+</body>
+</html>
