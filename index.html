@@ -3,203 +3,413 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GOLDHEN LOADER</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EXTERNAL — PS4 Dashboard</title>
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+:root {
+  --bg:#080c16;
+  --panel:#101827;
+  --panel2:#151f31;
+  --blue:#3985ff;
+  --purple:#875cff;
+  --text:#f2f5ff;
+  --muted:#8290a9;
+  --border:#26334a;
 }
+
+* {box-sizing:border-box;margin:0;padding:0}
 
 body {
-    background: #080710;
-    color: white;
-    font-family: Arial, sans-serif;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow-x: hidden;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
 }
 
-.background {
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(circle at 50% 40%, #42108055, transparent 45%),
-      linear-gradient(135deg, #080710, #130b25, #080710);
-    z-index: -1;
+header {
+  height:76px;
+  padding:0 6%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-bottom:1px solid var(--border);
+  background:#0b1120;
 }
 
-.container {
-    width: 90%;
-    max-width: 650px;
-    text-align: center;
-    padding: 35px;
-    border: 1px solid #843cff55;
-    border-radius: 20px;
-    background: #151020d9;
-    box-shadow: 0 0 45px #792bff25;
+.brand {
+  font-size:23px;
+  font-weight:800;
+  letter-spacing:3px;
 }
 
-.logo {
-    font-size: 55px;
-    font-weight: bold;
-    color: #a76bff;
-    letter-spacing: 5px;
-    text-shadow: 0 0 25px #8b35ff;
+.brand span {color:var(--blue)}
+
+.header-right {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  color:var(--muted);
+  font-size:12px;
 }
 
-.subtitle {
-    color: #aaa;
-    margin-top: 12px;
-    letter-spacing: 3px;
-    font-size: 12px;
+.online {
+  color:#49d69a;
 }
 
-.line {
-    width: 100%;
-    height: 2px;
-    background: linear-gradient(90deg, transparent, #963fff, transparent);
-    margin: 30px 0;
+.layout {
+  max-width:1250px;
+  margin:auto;
+  padding:35px 25px;
 }
 
-.info {
-    display: flex;
-    justify-content: space-between;
-    padding: 15px;
-    margin: 12px 0;
-    background: #211831;
-    border-radius: 9px;
-    font-size: 14px;
+.section-label {
+  font-size:11px;
+  letter-spacing:2px;
+  color:var(--muted);
+  margin-bottom:18px;
+  font-weight:bold;
 }
 
-.value {
-    color: #b985ff;
-    font-weight: bold;
+.apps {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:13px;
 }
 
-.status {
-    margin: 25px 0;
-    color: #b985ff;
-    font-size: 13px;
-    letter-spacing: 2px;
+.app {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:19px 10px;
+  text-align:center;
+  cursor:pointer;
+  transition:.2s;
 }
 
-.button {
-    width: 100%;
-    padding: 17px;
-    border: 1px solid #a35aff;
-    border-radius: 9px;
-    background: linear-gradient(90deg, #6320b5, #962fff);
-    color: white;
-    font-size: 15px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: .3s;
+.app:hover {
+  border-color:var(--blue);
+  background:var(--panel2);
+  transform:translateY(-3px);
 }
 
-.button:hover {
-    box-shadow: 0 0 25px #a34cff;
-    transform: translateY(-2px);
+.app-icon {
+  width:43px;
+  height:43px;
+  border-radius:12px;
+  margin:0 auto 12px;
+  display:grid;
+  place-items:center;
+  font-size:21px;
+  background:#1b2b48;
+}
+
+.app strong {
+  display:block;
+  font-size:12px;
+}
+
+.app small {
+  color:var(--muted);
+  font-size:10px;
+  display:block;
+  margin-top:6px;
+}
+
+.hero {
+  margin-top:40px;
+  min-height:300px;
+  border:1px solid #293d62;
+  border-radius:18px;
+  padding:38px;
+  background:
+    radial-gradient(ellipse at 85% 20%,#284b9360,transparent 45%),
+    linear-gradient(120deg,#121d32,#101526);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:25px;
+}
+
+.hero-content {max-width:570px}
+
+.tag {
+  color:#76aaff;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:bold;
+}
+
+h1 {
+  font-size:38px;
+  margin:17px 0 12px;
+  letter-spacing:-1px;
+}
+
+.hero p {
+  color:#a0aec4;
+  font-size:14px;
+  line-height:1.7;
+}
+
+.main-button {
+  margin-top:25px;
+  padding:14px 22px;
+  border:0;
+  border-radius:8px;
+  background:linear-gradient(100deg,#286ce9,#7955ee);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.main-button:hover {filter:brightness(1.15)}
+
+.hero-logo {
+  font-size:85px;
+  font-weight:900;
+  color:#527fce;
+  opacity:.8;
+  text-shadow:0 0 45px #397cff50;
+}
+
+.cards {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:25px;
+}
+
+.card {
+  padding:20px;
+  border-radius:12px;
+  background:var(--panel);
+  border:1px solid var(--border);
+}
+
+.card small {
+  color:var(--muted);
+  font-size:11px;
+}
+
+.card strong {
+  display:block;
+  margin-top:12px;
+  font-size:17px;
 }
 
 .console {
-    margin-top: 25px;
-    padding: 15px;
-    background: #08070d;
-    border: 1px solid #382052;
-    border-radius: 9px;
-    text-align: left;
-    font-family: monospace;
-    font-size: 12px;
-    color: #ad8bdb;
-    min-height: 95px;
+  margin-top:25px;
+  background:#070b13;
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:18px;
+  font-family:monospace;
+  color:#80a9e8;
+  font-size:12px;
+  line-height:2;
+  min-height:100px;
 }
 
-.footer {
-    margin-top: 25px;
-    color: #655b75;
-    font-size: 11px;
-    letter-spacing: 2px;
+footer {
+  text-align:center;
+  padding:30px;
+  color:#56637a;
+  font-size:11px;
+  border-top:1px solid var(--border);
+  margin-top:45px;
 }
 
+.modal {
+  display:none;
+  position:fixed;
+  inset:0;
+  background:#000b;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.modal-box {
+  width:100%;
+  max-width:400px;
+  background:#121d30;
+  border:1px solid #354969;
+  border-radius:15px;
+  padding:27px;
+}
+
+.modal-box h2 {margin-bottom:13px}
+.modal-box p {
+  color:#a0aec4;
+  line-height:1.7;
+  font-size:14px;
+}
+
+.close {
+  margin-top:20px;
+  padding:11px 20px;
+  border:0;
+  border-radius:7px;
+  background:#286ce9;
+  color:white;
+  cursor:pointer;
+}
+
+@media(max-width:650px) {
+  .apps {grid-template-columns:repeat(2,1fr)}
+  .hero {padding:25px}
+  .hero-logo {display:none}
+  h1 {font-size:29px}
+  .cards {grid-template-columns:1fr}
+  header {padding:0 20px}
+  .header-right {gap:8px}
+}
 </style>
 </head>
 
 <body>
 
-<div class="background"></div>
+<header>
+  <div class="brand">EXTERNAL<span>.</span></div>
+  <div class="header-right">
+    <span class="online">● ONLINE</span>
+    <span>PS4 DASHBOARD</span>
+  </div>
+</header>
 
-<div class="container">
+<main class="layout">
 
-    <div class="logo">GOLDHEN</div>
-    <div class="subtitle">PLAYSTATION 4 LOADER</div>
+  <div class="section-label">HOMEBREW APPLICATIONS</div>
 
-    <div class="line"></div>
+  <div class="apps">
 
-    <div class="info">
-        <span>PLATFORM</span>
-        <span class="value">PLAYSTATION 4</span>
+    <div class="app" onclick="showApp('GoldHEN','Gestion et informations sur GoldHEN. Vérifie la compatibilité de ton firmware avant toute utilisation.')">
+      <div class="app-icon">⚡</div>
+      <strong>GoldHEN</strong>
+      <small>Payload manager</small>
     </div>
 
-    <div class="info">
-        <span>FIRMWARE</span>
-        <span class="value">14.02</span>
+    <div class="app" onclick="showApp('Homebrew Store','Catalogue d’applications homebrew pour PS4. Vérifie les sources et versions avant installation.')">
+      <div class="app-icon">▦</div>
+      <strong>Homebrew Store</strong>
+      <small>Applications</small>
     </div>
 
-    <div class="info">
-        <span>TARGET</span>
-        <span class="value">GOLDHEN</span>
+    <div class="app" onclick="showApp('Apollo Save Tool','Outil de gestion des sauvegardes de jeux PS4.')">
+      <div class="app-icon">💾</div>
+      <strong>Apollo</strong>
+      <small>Save management</small>
     </div>
 
-    <div class="info">
-        <span>STATUS</span>
-        <span class="value">READY</span>
+    <div class="app" onclick="showApp('Itemzflow','Gestionnaire de jeux et applications pour PS4.')">
+      <div class="app-icon">🎮</div>
+      <strong>Itemzflow</strong>
+      <small>Game manager</small>
     </div>
 
-    <div class="line"></div>
-
-    <button class="button" onclick="launch()">
-        INITIALISER GOLDHEN
-    </button>
-
-    <div class="status" id="status">
-        SYSTEM READY
+    <div class="app" onclick="showApp('FTP','Informations sur le transfert de fichiers entre une PS4 et un ordinateur.')">
+      <div class="app-icon">⇄</div>
+      <strong>FTP</strong>
+      <small>File transfer</small>
     </div>
 
-    <div class="console" id="console">
-        [SYSTEM] Interface initialized...<br>
-        [SYSTEM] Waiting for user action...<br>
-        [GOLDHEN] Loader interface ready.
+  </div>
+
+  <section class="hero">
+
+    <div class="hero-content">
+      <div class="tag">EXTERNAL SYSTEM / PLAYSTATION 4</div>
+
+      <h1>Take control.</h1>
+
+      <p>
+        Your PS4 homebrew dashboard.
+        Retrouvez vos outils, consultez les informations
+        système et vérifiez la compatibilité de votre console.
+      </p>
+
+      <button class="main-button" onclick="checkSystem()">
+        VÉRIFIER MON SYSTÈME →
+      </button>
     </div>
 
-    <div class="footer">
-        EXTERNAL TOOL · GOLDHEN · 2026
+    <div class="hero-logo">PS4</div>
+
+  </section>
+
+  <div class="section-label" style="margin-top:35px">
+    SYSTEM INFORMATION
+  </div>
+
+  <div class="cards">
+
+    <div class="card">
+      <small>PLATFORM</small>
+      <strong>PlayStation 4</strong>
     </div>
 
+    <div class="card">
+      <small>BROWSER FIRMWARE</small>
+      <strong id="firmware">Non détecté</strong>
+    </div>
+
+    <div class="card">
+      <small>GOLDHEN STATUS</small>
+      <strong>Non vérifié</strong>
+    </div>
+
+  </div>
+
+  <div class="section-label" style="margin-top:30px">
+    SYSTEM LOG
+  </div>
+
+  <div class="console" id="console">
+    [EXTERNAL] Dashboard initialized.<br>
+    [SYSTEM] Interface ready.<br>
+    [INFO] Waiting for system check...
+  </div>
+
+</main>
+
+<footer>
+  EXTERNAL DASHBOARD · COMMUNITY HOMEBREW INTERFACE · 2026
+</footer>
+
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <button class="close" onclick="closeModal()">FERMER</button>
+  </div>
 </div>
 
 <script>
-function launch() {
-    const status = document.getElementById("status");
-    const consoleBox = document.getElementById("console");
 
-    status.textContent = "CHECKING...";
-    consoleBox.innerHTML =
-        "[SYSTEM] Button activated...<br>" +
-        "[SYSTEM] Checking interface...<br>" +
-        "[INFO] No connection to PS4 detected.<br>" +
-        "[INFO] This page is a visual interface only.";
-
-    setTimeout(() => {
-        status.textContent = "WAITING FOR PS4";
-        consoleBox.innerHTML +=
-            "<br>[SYSTEM] Ready for manual setup.";
-    }, 1200);
+function showApp(title,text) {
+  document.getElementById("modalTitle").textContent=title;
+  document.getElementById("modalText").textContent=text;
+  document.getElementById("modal").style.display="flex";
 }
+
+function closeModal() {
+  document.getElementById("modal").style.display="none";
+}
+
+function checkSystem() {
+  const log=document.getElementById("console");
+  const firmware=document.getElementById("firmware");
+
+  firmware.textContent="Non accessible";
+
+  log.innerHTML=
+  "[SYSTEM] Browser check started.<br>"+
+  "[INFO] Browser cannot read PS4 firmware directly.<br>"+
+  "[INFO] GoldHEN status cannot be confirmed by this page.<br>"+
+  "[SYSTEM] Manual compatibility check required.";
+}
+
 </script>
 
 </body>
